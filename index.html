@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>শিশুদের শিক্ষা বই</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f0f7ff;color:#24324a;text-align:center}
+header{background:#6554d9;color:white;padding:24px 12px}
+h1{margin:5px;font-size:27px}
+header p{margin:8px}
+main{padding:15px;max-width:600px;margin:auto}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{border:0;border-radius:15px;padding:18px 8px;font-size:19px;font-weight:bold;background:white;color:#34415b;box-shadow:0 3px 9px #ccd5e5;cursor:pointer}
+button:active{transform:scale(.97)}
+#lesson{background:white;border-radius:18px;padding:22px;margin-top:18px;min-height:220px}
+#lesson h2{color:#6554d9}
+#content{font-size:25px;line-height:1.8;word-wrap:break-word}
+.back{background:#6554d9;color:white;margin-top:15px}
+footer{padding:20px;color:#657085}
+</style>
+</head>
+<body>
+<header>
+<h1>📚 শিশুদের শিক্ষা বই</h1>
+<p>খেলতে খেলতে শেখা</p>
+</header>
+<main>
+<h2>আজ কী শিখবে?</h2>
+<div class="menu">
+<button onclick="show('বাংলা স্বরবর্ণ',vowels)">🔤 বাংলা স্বরবর্ণ</button>
+<button onclick="show('বাংলা ব্যঞ্জনবর্ণ',consonants)">📖 ব্যঞ্জনবর্ণ</button>
+<button onclick="show('English Alphabet',english)">🔠 English A-Z</button>
+<button onclick="show('বাংলা সংখ্যা',bnNumbers)">🔢 বাংলা সংখ্যা</button>
+<button onclick="show('English Numbers',enNumbers)">🔢 English Numbers</button>
+<button onclick="show('নামতা',tables)">✖️ নামতা</button>
+</div>
+<section id="lesson">
+<h2>স্বাগতম!</h2>
+<div id="content">উপরের যেকোনো বিষয় নির্বাচন করে শেখা শুরু করো। 😊</div>
+</section>
+</main>
+<footer>© শিশুদের শিক্ষা বই</footer>
+<script>
+const vowels="অ আ ই ঈ উ ঊ ঋ এ ঐ ও ঔ".split(" ");
+const consonants="ক খ গ ঘ ঙ চ ছ জ ঝ ঞ ট ঠ ড ঢ ণ ত থ দ ধ ন প ফ ব ভ ম য র ল শ ষ স হ".split(" ");
+const english="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+const bnNumbers=Array.from({length:100},(_,i)=>"০১২৩৪৫৬৭৮৯".replace(/[০-৯]/g,c=>"০১২৩৪৫৬৭৮৯"["০১২৩৪৫৬৭৮৯".indexOf(c)])).slice(0,0);
+const digits="০১২৩৪৫৬৭৮৯";
+const enNumbers=Array.from({length:100},(_,i)=>i+1);
+const tables=Array.from({length:20},(_,i)=>i+1);
+function bn(n){return String(n).replace(/[0-9]/g,d=>digits[Number(d)])}
+function show(title,data){
+document.querySelector("#lesson h2").innerText=title;
+let html="";
+if(title==="নামতা"){
+html=data.map(n=>"<div><b>"+bn(n)+" এর নামতা</b><br>"+Array.from({length:10},(_,i)=>bn(n)+" × "+bn(i+1)+" = "+bn(n*(i+1))).join("　 |　 ")+"</div><hr>").join("");
+}else if(title==="বাংলা সংখ্যা"){
+html=Array.from({length:100},(_,i)=>bn(i+1)).join("　 ");
+}else if(title==="English Numbers"){
+html=data.join("　 ");
+}else{
+html=data.join("　 ");
+}
+document.getElementById("content").innerHTML=html;
+}
+</script>
+</body>
+</html>
